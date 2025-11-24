@@ -33,7 +33,6 @@ urlpatterns = [
     path('api-token-auth', views.obtain_auth_token),
 
     path('api/users/', include('users.urls')),
-
-
+    path('api/applications/', include('applications.urls')),
 
 ]

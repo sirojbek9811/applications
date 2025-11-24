@@ -53,7 +53,7 @@ class UserListCreateView(APIView):
         
       
 class UserDetailView(APIView):
-    permission_classes = IsAuthenticated, [IsAdmin]
+    permission_classes = [IsAuthenticated, IsAdmin]
     """
     Foydalanuvchi tafsilotlarini olish, yangilash va o'chirish
     """

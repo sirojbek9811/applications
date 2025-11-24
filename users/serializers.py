@@ -1,5 +1,6 @@
 from rest_framework.serializers import Serializer, SerializerMethodField
 from rest_framework.fields import CharField, IntegerField, ChoiceField
+from rest_framework.exceptions import ValidationError
 
 
 from users.models import CustomUser
@@ -13,9 +14,21 @@ class CustomUserSerializer(Serializer):
     email = CharField(max_length=254)
     role = ChoiceField(choices=CustomUser.ROLE_CHOICES)
     phone_number = CharField(max_length=15, allow_blank=True, required=False)
+    password = CharField(write_only=True, required=False)
 
     def create(self, validated_data):
-        return CustomUser.objects.create_user(**validated_data)
+        username = validated_data.pop('username')
+        password = validated_data.pop('password', None)
+
+        if not password:
+            raise ValidationError("Password kiritish majburiy")
+        
+        user =  CustomUser.objects.create_user(
+            username=username, 
+            password=password, 
+            **validated_data
+            )
+        return user
 
     def update(self, instance, validated_data):
         password = validated_data.pop('password', None)

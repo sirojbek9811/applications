@@ -17,8 +17,12 @@ class Application(models.Model):
     title = models.CharField(max_length=255)
     body = models.TextField()
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=new)
-    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='applications')
-    boss = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='boss_applications')
+    user = models.ForeignKey(
+        CustomUser, 
+        on_delete=models.CASCADE, related_name='applications')
+    boss = models.ForeignKey(
+        CustomUser, on_delete=models.SET_NULL, 
+        null=True, blank=True, related_name='boss_applications')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -31,7 +35,7 @@ class Application(models.Model):
 
 class ApplicationPerformance(models.Model):
     application = models.ForeignKey(Application, on_delete=models.CASCADE, related_name='performances')
-    performer = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='applications')
+    performer = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='performance_applications')
     status = models.CharField(max_length=20, choices=Application.STATUS_CHOICES, default=Application.new)
     comment = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
